@@ -142,12 +142,12 @@
 <style>
     /* SeWa AI floating button */
     #sewa-open {
-      position: fixed; right: 24px; bottom: 24px; z-index: 900;
+      position: fixed; right: 24px; bottom: 24px; z-index: 9999;
       font-family: "Special Elite", monospace; font-size: 15px;
       padding: 14px 22px; border: 2px solid var(--ink);
       background: var(--stamp); color: var(--paper);
-      box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
-      transition: transform .1s;
+      box-shadow: 4px 4px 0 var(--ink); cursor: pointer !important;
+      transition: transform .1s; pointer-events: auto;
     }
     #sewa-open:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
 
