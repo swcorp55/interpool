@@ -100,7 +100,7 @@
   }
 
   // API-ключ зашитий прямо в код (замініть на свій)
-  const API_KEY = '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';
+  const API_KEY = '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';
 
   function getKey() { return API_KEY; }
   function setKey(k) { /* no-op: key is hardcoded */ }
