@@ -172,6 +172,16 @@
     .sewa-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 2px solid var(--ink); }
     .sewa-top h2 { font-family: "Special Elite", monospace; font-size: 20px; }
     .sewa-close { font-family: "Special Elite", monospace; font-size: 18px; background: none; border: none; cursor: pointer; }
+    .sewa-model-select {
+      font-family: "Special Elite", monospace;
+      font-size: 14px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      color: var(--paper);
+      padding: 8px 10px;
+      margin-left: 8px;
+      border-radius: 4px;
+    }
     #sewa-messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
     .sewa-empty { text-align: center; margin: auto; color: var(--ink-soft); }
     .sewa-empty-title { font-family: "Special Elite", monospace; font-size: 32px; color: var(--stamp); margin-bottom: 8px; }
@@ -352,6 +362,10 @@
       <div class="sewa-top">
         <h2>SeWa AI</h2>
         <div style="display:flex;gap:8px;align-items:center;">
+          <select class="sewa-model-select" id="sewa-model">
+            <option value="qwen/qwen3.8-27b">SW Chat 1.1</option>
+            <option value="deepseek-r1-distill-qwen-32b">SW Pro Nano Ultra 1.0</option>
+          </select>
           <button class="sewa-close" id="sewa-close" aria-label="Закрити">×</button>
         </div>
       </div>

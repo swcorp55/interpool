@@ -108,13 +108,14 @@
   async function callGroq(text) {
     const key = getKey();
     if (!key) return null;
+    const model = document.getElementById('sewa-model')?.value || 'qwen/qwen3.8-27b';
     const history = current.msgs.slice(-10).map(m => ({ role: m.role, content: m.text }));
     history.push({ role: 'user', content: text });
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({
-        model: 'qwen/qwen3.8-27b',
+        model: model,
         messages: [{ role: 'system', content: 'Ти SeWa AI — помічник InterPool 11-ФМ. Відповідай українською, лаконічно і дружньо.' }].concat(history),
         temperature: 0.7,
         max_tokens: 1024
