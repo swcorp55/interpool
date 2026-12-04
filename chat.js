@@ -99,11 +99,11 @@
     if (t) t.remove();
   }
 
-  const STORAGE_KEY = 'sewa_groq_key';
-  let apiKey = localStorage.getItem(STORAGE_KEY) || '';
+  // API-ключ зашитий прямо в код (замініть на свій)
+  const API_KEY = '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';
 
-  function getKey() { return apiKey; }
-  function setKey(k) { apiKey = k.trim(); try { localStorage.setItem(STORAGE_KEY, apiKey); } catch (e) {} }
+  function getKey() { return API_KEY; }
+  function setKey(k) { /* no-op: key is hardcoded */ }
 
   async function callGroq(text) {
     const key = getKey();
@@ -114,7 +114,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: [{ role: 'system', content: 'Ти SeWa AI — помічник InterPool 11-ФМ. Відповідай українською, лаконічно і дружньо.' }].concat(history),
         temperature: 0.7,
         max_tokens: 1024
@@ -134,11 +134,7 @@
       stopTyping();
       let finalReply = reply;
       if (!finalReply) {
-        if (!getKey()) {
-          finalReply = 'Щоб отримати реальні відповіді від AI, додайте безкоштовний Groq API-ключ: натисніть ⚙ у верхньому правому куті. Отримати ключ: console.groq.com. Поки що — демо: ' + demoReply(text);
-        } else {
-          finalReply = demoReply(text);
-        }
+        finalReply = demoReply(text);
       }
       current.msgs.push({ role: 'assistant', text: finalReply });
       if (current.title === 'Новий чат') {
