@@ -345,7 +345,18 @@
     <main class="sewa-main">
       <div class="sewa-top">
         <h2>SeWa AI</h2>
-        <button class="sewa-close" id="sewa-close" aria-label="Закрити">×</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="sewa-close" id="sewa-settings" aria-label="Налаштування" title="Налаштування" style="font-size:16px;">⚙</button>
+          <button class="sewa-close" id="sewa-close" aria-label="Закрити">×</button>
+        </div>
+      </div>
+      <div id="sewa-settings-panel" style="display:none;padding:14px 20px;border-bottom:2px solid var(--ink);background:var(--paper-dark);">
+        <label style="display:block;font-size:13px;margin-bottom:6px;">Groq API-ключ (безкоштовно: console.groq.com)</label>
+        <div style="display:flex;gap:8px;">
+          <input id="sewa-apikey" type="password" placeholder="gsk_…" style="flex:1;padding:10px 12px;border:2px solid var(--ink);background:var(--paper);font-family:inherit;font-size:13px;" />
+          <button id="sewa-savekey" class="sewa-send" type="button">Зберегти</button>
+        </div>
+        <p style="font-size:11px;margin-top:6px;color:var(--ink-soft);">Ключ зберігається у вашому браузері (localStorage). Модель: llama-3.3-70b-versatile.</p>
       </div>
       <div id="sewa-messages"></div>
       <form class="sewa-form" id="sewa-form">
