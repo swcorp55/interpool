@@ -114,7 +114,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({
-        model: 'openai/gpt-oss-120b',
+        model: 'llama-3.3-70b-versatile',
         messages: [{ role: 'system', content: 'Ти SeWa AI — помічник InterPool 11-ФМ. Відповідай українською, лаконічно і дружньо.' }].concat(history),
         temperature: 0.7,
         max_tokens: 1024
@@ -133,8 +133,13 @@
     callGroq(text).then(reply => {
       stopTyping();
       let finalReply = reply;
+      let finalReply = reply;
       if (!finalReply) {
-        finalReply = demoReply(text);
+        if (!getKey()) {
+          finalReply = 'Щоб отримати реальні відповіді від AI, додайте API-ключ у налаштуваннях (іконка ⚙). Отримати ключ: console.groq.com. Поки що — демо: ' + demoReply(text);
+        } else {
+          finalReply = demoReply(text);
+        }
       }
       current.msgs.push({ role: 'assistant', text: finalReply });
       if (current.title === 'Новий чат') {
@@ -144,7 +149,7 @@
       appendMsg({ role: 'assistant', text: finalReply }, true);
     }).catch(err => {
       stopTyping();
-      const msg = 'Помилка: ' + err.message + '\n(Перевірте API-ключ у налаштуваннях ⚙)';
+      const msg = 'Помилка: ' + err.message;
       current.msgs.push({ role: 'assistant', text: msg });
       appendMsg({ role: 'assistant', text: msg }, true);
     });
