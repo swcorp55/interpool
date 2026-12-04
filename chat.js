@@ -133,13 +133,8 @@
     callGroq(text).then(reply => {
       stopTyping();
       let finalReply = reply;
-      let finalReply = reply;
       if (!finalReply) {
-        if (!getKey()) {
-          finalReply = 'Щоб отримати реальні відповіді від AI, додайте API-ключ у налаштуваннях (іконка ⚙). Отримати ключ: console.groq.com. Поки що — демо: ' + demoReply(text);
-        } else {
-          finalReply = demoReply(text);
-        }
+        finalReply = demoReply(text);
       }
       current.msgs.push({ role: 'assistant', text: finalReply });
       if (current.title === 'Новий чат') {
