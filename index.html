@@ -142,12 +142,13 @@
 <style>
     /* SeWa AI floating button */
     #sewa-open {
-      position: fixed; right: 24px; bottom: 24px; z-index: 9999;
-      font-family: "Special Elite", monospace; font-size: 15px;
-      padding: 14px 22px; border: 2px solid var(--ink);
-      background: var(--stamp); color: var(--paper);
-      box-shadow: 4px 4px 0 var(--ink); cursor: pointer !important;
-      transition: transform .1s; pointer-events: auto;
+      position: fixed !important; right: 24px !important; bottom: 24px !important; z-index: 99999 !important;
+      font-family: "Special Elite", monospace !important; font-size: 15px !important;
+      padding: 14px 22px !important; border: 2px solid var(--ink) !important;
+      background: var(--stamp) !important; color: var(--paper) !important;
+      box-shadow: 4px 4px 0 var(--ink) !important; cursor: pointer !important;
+      transition: transform .1s !important;
+      pointer-events: auto !important;
     }
     #sewa-open:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
 
@@ -188,8 +189,13 @@
     #sewa-input { flex: 1; padding: 12px 14px; border: 2px solid var(--ink); background: var(--paper); font-family: inherit; font-size: 14px; }
     .sewa-send { font-family: "Special Elite", monospace; font-size: 14px; padding: 12px 20px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
     @media (max-width: 720px) {
-      .sewa-shell { grid-template-columns: 1fr; }
+      .sewa-shell { grid-template-columns: 1fr; width: 100vw; height: 100vh; margin: 0; border-radius: 0; border: none; }
       .sewa-sidebar { display: none; }
+      .sewa-bubble { max-width: 90%; }
+      #sewa-messages { padding: 16px; gap: 14px; }
+      .sewa-form { padding: 10px 16px; gap: 6px; }
+      #sewa-input { font-size: 16px; }
+      #sewa-open { right: 16px !important; bottom: 16px !important; font-size: 14px !important; padding: 12px 18px !important; }
     }
   </style>
 </head>
