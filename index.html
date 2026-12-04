@@ -44,7 +44,7 @@
     border-bottom: 3px solid var(--stamp);
   }
   .strip .inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; }
-  .strip a { color: var(--paper); text-decoration: none; margin-left: 18px; }
+  .strip a { display: inline-block; color: var(--paper); text-decoration: none; margin-left: 18px; }
   .strip a:hover { color: var(--stamp); }
 
   /* Header */
@@ -76,15 +76,16 @@
   nav ul { list-style: none; display: flex; gap: 0; }
   nav a {
     display: block;
+    position: relative;
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 600;
     border: 1px solid var(--ink);
     margin-left: -1px;
     background: var(--paper);
-    transition: background .15s;
+    transition: background .15s, color .15s;
   }
-  nav a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+  nav a:hover { background: var(--ink); color: var(--paper); text-decoration: none; z-index: 1; }
 
   /* Hero dossier */
   .hero { max-width: 1100px; margin: 0 auto; padding: 60px 24px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
@@ -115,10 +116,12 @@
     color: var(--paper);
     text-decoration: none;
     box-shadow: 4px 4px 0 var(--stamp);
-    transition: transform .1s;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
   }
   .btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--stamp); text-decoration: none; }
   .btn-ghost { background: var(--paper); color: var(--ink); margin-left: 12px; box-shadow: 4px 4px 0 var(--ink); }
+  .btn-ghost:hover { box-shadow: 2px 2px 0 var(--ink); }
 
   /* Footer */
   footer {
@@ -142,13 +145,13 @@
 <style>
     /* SeWa AI floating button */
     #sewa-open {
-      position: fixed !important; right: 24px !important; bottom: 24px !important; z-index: 99999 !important;
-      font-family: "Special Elite", monospace !important; font-size: 15px !important;
-      padding: 14px 22px !important; border: 2px solid var(--ink) !important;
-      background: var(--stamp) !important; color: var(--paper) !important;
-      box-shadow: 4px 4px 0 var(--ink) !important; cursor: pointer !important;
-      transition: transform .1s !important;
-      pointer-events: auto !important;
+      position: fixed; right: 24px; bottom: 24px; z-index: 999;
+      font-family: "Special Elite", monospace; font-size: 15px;
+      padding: 14px 22px; border: 2px solid var(--ink);
+      background: var(--stamp); color: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      pointer-events: auto;
     }
     #sewa-open:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
 
@@ -206,7 +209,14 @@
       #sewa-messages { padding: 16px; gap: 14px; }
       .sewa-form { padding: 10px 16px; gap: 6px; }
       #sewa-input { font-size: 16px; }
-      #sewa-open { right: 16px !important; bottom: 16px !important; font-size: 14px !important; padding: 12px 18px !important; }
+      #sewa-open { right: 16px; bottom: 16px; font-size: 14px; padding: 12px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -258,95 +268,108 @@
 </footer>
 
 <script>
-  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+  (function () {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof window.gsap !== 'undefined';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Page opening timeline
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-  if (!prefersReducedMotion) {
-    tl.from('.strip', { y: -50, opacity: 0, duration: 0.8 })
-      .from('header', { y: -30, opacity: 0, duration: 0.8 }, '-=0.5')
-      .from('.hero-left', { x: -40, opacity: 0, duration: 1 }, '-=0.6')
-      .from('footer', { y: 30, opacity: 0, duration: 0.8 }, '-=0.5');
-  }
-
-  // Staggered nav items
-  if (!prefersReducedMotion) {
-    gsap.from('nav ul li', {
-      opacity: 0,
-      y: -10,
-      stagger: 0.1,
-      duration: 0.5,
-      delay: 1.2,
-      ease: 'power2.out'
-    });
-  }
-
-  // Button hover micro-interactions
-  document.querySelectorAll('.btn, nav a, .strip a').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      if (!prefersReducedMotion) {
-        gsap.to(el, { scale: 1.05, duration: 0.2, ease: 'power1.out' });
+    if (hasGsap) {
+      if (typeof ScrollTrigger !== 'undefined' && typeof ScrollToPlugin !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
       }
-    });
-    el.addEventListener('mouseleave', () => {
-      if (!prefersReducedMotion) {
-        gsap.to(el, { scale: 1, duration: 0.2, ease: 'power1.out' });
-      }
-    });
-  });
 
-  // ScrollTrigger animations for sections
-  if (!prefersReducedMotion) {
-    gsap.utils.toArray('.hero-left, footer .btn').forEach(section => {
-      gsap.from(section, {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
+      if (!prefersReducedMotion) {
+        // Unified page opening timeline (cleans inline styles on completion)
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out', clearProps: 'transform,opacity' }
+        });
+
+        tl.from('.strip', { y: -50, opacity: 0, duration: 0.7 })
+          .from('header', { y: -30, opacity: 0, duration: 0.7 }, '-=0.45')
+          .from('nav ul li', {
+            opacity: 0,
+            y: -10,
+            stagger: 0.08,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, '-=0.4')
+          .from('.hero-left', { x: -40, opacity: 0, duration: 0.85 }, '-=0.45')
+          .from('footer', { y: 30, opacity: 0, duration: 0.7 }, '-=0.45');
+
+        // Hover micro-interactions only on links without CSS transform transitions
+        document.querySelectorAll('nav a, .strip a').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            gsap.to(el, { scale: 1.05, duration: 0.2, ease: 'power1.out', overwrite: 'auto' });
+          });
+          el.addEventListener('mouseleave', () => {
+            gsap.to(el, {
+              scale: 1,
+              duration: 0.2,
+              ease: 'power1.out',
+              overwrite: 'auto',
+              clearProps: 'transform'
+            });
+          });
+        });
+
+        // ScrollTrigger animations for below-the-fold sections marked with [data-animate]
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.utils.toArray('[data-animate]').forEach(section => {
+            gsap.from(section, {
+              opacity: 0,
+              y: 36,
+              duration: 0.8,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 90%',
+                once: true
+              }
+            });
+          });
+
+          // Safe number counter animation (if .number elements exist)
+          gsap.utils.toArray('.number').forEach(el => {
+            const end = parseFloat(el.textContent);
+            if (!Number.isFinite(end)) return;
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: end,
+              duration: 1.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 90%',
+                once: true
+              },
+              onUpdate: () => {
+                el.textContent = Math.floor(obj.val);
+              }
+            });
+          });
+        }
+      }
+    }
+
+    // Safe smooth scroll for anchor links (ignores empty "#" placeholders)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          return;
+        }
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        if (hasGsap && typeof ScrollToPlugin !== 'undefined' && !prefersReducedMotion) {
+          gsap.to(window, { duration: 0.8, scrollTo: { y: target, offsetY: 50 }, ease: 'power2.inOut' });
+        } else {
+          target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
       });
     });
-  }
-
-  // Smooth scroll for anchor links (if any)
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        gsap.to(window, { duration: 0.8, scrollTo: { y: target, offsetY: 50 }, ease: 'power2.inOut' });
-      }
-    });
-  });
-
-  // Number animation (if there are numbers to animate, e.g., stats)
-  // Example: animate elements with class .number
-  if (!prefersReducedMotion) {
-    gsap.utils.toArray('.number').forEach(el => {
-      const end = parseFloat(el.textContent);
-      const obj = { val: 0 };
-      gsap.to(obj, {
-        val: end,
-        duration: 1.5,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        onUpdate: () => {
-          el.textContent = Math.floor(obj.val);
-        }
-      });
-    });
-  }
+  })();
 </script>
 
 <button id="sewa-open">SeWa AI</button>
